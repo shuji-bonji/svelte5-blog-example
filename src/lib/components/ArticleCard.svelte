@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ArticleMeta } from '$lib/types/blog';
-  import { resolveRoute } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   let { article }: { article: ArticleMeta } = $props();
 
@@ -13,8 +13,8 @@
     });
   }
 
-  // resolveRouteを使用して記事URLを解決
-  const articleUrl = $derived(resolveRoute(`/blog/${article.slug}`));
+  // resolveを使用して記事URLを解決
+  const articleUrl = $derived(resolve(`/blog/${article.slug}`));
 </script>
 
 <article class="card">

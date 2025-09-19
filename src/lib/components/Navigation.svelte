@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { base, resolveRoute } from '$app/paths';
+  import { base, resolve } from '$app/paths';
 
   type NavItem = {
     href: string;
@@ -27,11 +27,11 @@
     return false;
   }
 
-  // resolveRouteを使用してナビゲーションURLを解決
-  const homeUrl = resolveRoute('/');
+  // resolveを使用してナビゲーションURLを解決
+  const homeUrl = resolve('/');
   const navUrls = $derived(navItems.map(item => ({
     ...item,
-    resolvedUrl: resolveRoute(item.href)
+    resolvedUrl: resolve(item.href)
   })));
 </script>
 

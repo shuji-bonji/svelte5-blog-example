@@ -1,13 +1,13 @@
 <script lang="ts">
   import { getArticles } from '$lib/data/articles';
   import ArticleCard from '$lib/components/ArticleCard.svelte';
-  import { resolveRoute } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   // Svelte 5の$derivedを使用して最新記事を取得
   const recentArticles = $derived(getArticles().slice(0, 3));
 
-  // resolveRouteを使用してURLを解決
-  const blogUrl = resolveRoute('/blog');
+  // resolveを使用してURLを解決
+  const blogUrl = resolve('/blog');
 </script>
 
 <svelte:head>

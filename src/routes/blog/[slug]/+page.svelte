@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from './$types';
   import { marked } from 'marked';
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   
   let { data }: { data: PageData } = $props();
   
@@ -34,7 +34,7 @@
     </div>
     <div class="tags">
       {#each data.article.tags as tag}
-        <a href="{base}/blog?tag={tag}" class="tag">{tag}</a>
+        <a href="{resolve('/blog')}?tag={tag}" class="tag">{tag}</a>
       {/each}
     </div>
   </header>
@@ -52,7 +52,7 @@
   </div>
   
   <footer>
-    <a href="{base}/blog" class="back-link">← ブログ一覧に戻る</a>
+    <a href={resolve('/blog')} class="back-link">← ブログ一覧に戻る</a>
   </footer>
 </article>
 
