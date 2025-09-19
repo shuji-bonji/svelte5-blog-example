@@ -1,9 +1,13 @@
 <script lang="ts">
   import { getArticles } from '$lib/data/articles';
   import ArticleCard from '$lib/components/ArticleCard.svelte';
-  import { base } from '$app/paths';
-  
-  const recentArticles = getArticles().slice(0, 3);
+  import { resolveRoute } from '$app/paths';
+
+  // Svelte 5の$derivedを使用して最新記事を取得
+  const recentArticles = $derived(getArticles().slice(0, 3));
+
+  // resolveRouteを使用してURLを解決
+  const blogUrl = resolveRoute('/blog');
 </script>
 
 <svelte:head>
@@ -24,7 +28,7 @@
         <ArticleCard {article} />
       {/each}
     </div>
-    <a href="{base}/blog" class="view-all">すべての記事を見る →</a>
+    <a href={blogUrl} class="view-all">すべての記事を見る →</a>
   </section>
 </div>
 

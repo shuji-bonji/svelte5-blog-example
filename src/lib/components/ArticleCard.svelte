@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { ArticleMeta } from '$lib/types/blog';
-  import { base } from '$app/paths';
-  
+  import { resolveRoute } from '$app/paths';
+
   let { article }: { article: ArticleMeta } = $props();
-  
+
   function formatDate(dateString: string): string {
     const date = new Date(dateString);
     return date.toLocaleDateString('ja-JP', {
@@ -12,10 +12,13 @@
       day: 'numeric'
     });
   }
+
+  // resolveRouteを使用して記事URLを解決
+  const articleUrl = $derived(resolveRoute(`/blog/${article.slug}`));
 </script>
 
 <article class="card">
-  <a href="{base}/blog/{article.slug}" class="card-link">
+  <a href={articleUrl} class="card-link">
     <h2>{article.title}</h2>
     <p class="description">{article.description}</p>
     <div class="meta">

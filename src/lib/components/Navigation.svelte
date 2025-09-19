@@ -1,21 +1,21 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { base } from '$app/paths';
-  
+  import { base, resolveRoute } from '$app/paths';
+
   type NavItem = {
     href: string;
     label: string;
     matchPath?: string;
   };
-  
+
   const navItems: NavItem[] = [
     { href: '/', label: 'ホーム' },
     { href: '/blog', label: 'ブログ', matchPath: '/blog' },
     { href: '/about', label: 'About' }
   ];
-  
+
   let currentPath = $derived($page.url.pathname);
-  
+
   function isActive(item: NavItem): boolean {
     const path = currentPath.replace(base, '') || '/';
     if (item.href === '/' && path === '/') {
@@ -26,16 +26,23 @@
     }
     return false;
   }
+
+  // resolveRouteを使用してナビゲーションURLを解決
+  const homeUrl = resolveRoute('/');
+  const navUrls = $derived(navItems.map(item => ({
+    ...item,
+    resolvedUrl: resolveRoute(item.href)
+  })));
 </script>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="{base}/" class="logo">My Blog</a>
+    <a href={homeUrl} class="logo">My Blog</a>
     <ul class="nav-menu">
-      {#each navItems as item}
+      {#each navUrls as item}
         <li>
-          <a 
-            href="{base}{item.href}"
+          <a
+            href={item.resolvedUrl}
             class:active={isActive(item)}
             aria-current={isActive(item) ? 'page' : undefined}
           >

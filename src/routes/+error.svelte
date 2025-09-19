@@ -1,12 +1,19 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { base } from '$app/paths';
+  import { resolveRoute } from '$app/paths';
+
+  // Svelte 5の$derivedを使用してリアクティブな値を取得
+  const status = $derived($page.status);
+  const errorMessage = $derived($page.error?.message || 'エラーが発生しました');
+
+  // resolveRouteを使用してホームURLを解決
+  const homeUrl = resolveRoute('/');
 </script>
 
 <div class="error-page">
-  <h1>{$page.status}</h1>
-  <p>{$page.error?.message || 'エラーが発生しました'}</p>
-  <a href="{base}/" class="home-link">ホームへ戻る</a>
+  <h1>{status}</h1>
+  <p>{errorMessage}</p>
+  <a href={homeUrl} class="home-link">ホームへ戻る</a>
 </div>
 
 <style>
