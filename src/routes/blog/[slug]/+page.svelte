@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { PageData } from './$types';
+  import type { PageProps } from './$types';
   import { marked } from 'marked';
   import { resolve } from '$app/paths';
-  
-  let { data }: { data: PageData } = $props();
-  
+
+  let { data }: PageProps = $props();
+
   function formatDate(dateString: string): string {
     const date = new Date(dateString);
     return date.toLocaleDateString('ja-JP', {
@@ -13,8 +13,9 @@
       day: 'numeric'
     });
   }
-  
-  let htmlContent = $derived(marked(data.article.content));
+
+  // marked v16 は async オプションが false の場合 string を返す（型も string に絞られる）
+  const htmlContent = $derived(marked.parse(data.article.content, { async: false }));
 </script>
 
 <svelte:head>
@@ -38,15 +39,7 @@
       {/each}
     </div>
   </header>
-  
-  {#if data.article.coverImage}
-    <img 
-      src={data.article.coverImage} 
-      alt={data.article.title}
-      class="cover-image"
-    />
-  {/if}
-  
+
   <div class="content">
     {@html htmlContent}
   </div>
@@ -99,12 +92,6 @@
   .tag:hover {
     background: var(--color-primary);
     color: white;
-  }
-  
-  .cover-image {
-    width: 100%;
-    border-radius: 8px;
-    margin: 2rem 0;
   }
   
   .content {

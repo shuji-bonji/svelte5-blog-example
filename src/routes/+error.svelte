@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
 
   // Svelte 5の$derivedを使用してリアクティブな値を取得
-  const status = $derived($page.status);
-  const errorMessage = $derived($page.error?.message || 'エラーが発生しました');
+  const status = $derived(page.status);
+  const errorMessage = $derived(page.error?.message || 'エラーが発生しました');
 
   // resolveを使用してホームURLを解決
   const homeUrl = resolve('/');

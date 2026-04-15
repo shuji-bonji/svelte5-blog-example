@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { base, resolve } from '$app/paths';
 
+  // href はリテラル union 型にして、resolve() の型推論が効くようにする
   type NavItem = {
-    href: string;
+    href: '/' | '/blog' | '/about';
     label: string;
     matchPath?: string;
   };
@@ -14,7 +15,7 @@
     { href: '/about', label: 'About' }
   ];
 
-  let currentPath = $derived($page.url.pathname);
+  const currentPath = $derived(page.url.pathname);
 
   function isActive(item: NavItem): boolean {
     const path = currentPath.replace(base, '') || '/';
